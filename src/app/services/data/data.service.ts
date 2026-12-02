@@ -111,6 +111,11 @@ export class DataService {
     return this.getClient(type).onCreate({ authMode: this.authMode(type) });
   }
 
+  /** Suscripción en tiempo real a los registros actualizados */
+  onUpdate(type: IModels){
+    return this.getClient(type).onUpdate({ authMode: this.authMode(type) });
+  }
+
   /** Todo el backend de SIA usa usuarios de Cognito (no hay API key) */
   private authMode(_type: IModels){
     return 'userPool';

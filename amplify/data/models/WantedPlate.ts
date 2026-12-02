@@ -18,6 +18,30 @@ export const WantedPlateModel = {
         priority: a.string(),
         notes: a.string(),
         active: a.boolean().default(true),
+
+        // Datos opcionales para llenar el formato de inventario (Ley 1676 de 2013).
+        // Llegan con el listado o los completa el admin cuando recibe el oficio.
+        service: a.string(),
+        bodyType: a.string(),
+        engineNumber: a.string(),
+        serialNumber: a.string(),
+        /** Prenda / acreedor garantizado */
+        pledge: a.string(),
+        ownerDocument: a.string(),
+        ownerPhone: a.string(),
+        ownerAddress: a.string(),
+        ownerEmail: a.string(),
+        /** Datos de la solicitud (oficio del juzgado) */
+        court: a.string(),
+        processNumber: a.string(),
+        reference: a.string(),
+        courtOrderNumber: a.string(),
+        plaintiff: a.string(),
+        plaintiffId: a.string(),
+        defendant: a.string(),
+        defendantId: a.string(),
+        /** Ruta en Storage del PDF del oficio (oficios/{id}/...) */
+        courtOrderPath: a.string(),
     })
     .secondaryIndexes((index) => [
         index('plate').name('byPlate').queryField('listWantedPlatesByPlate')
@@ -37,6 +61,51 @@ export const WantedPlateModel = {
         priority: a.string(),
         notes: a.string(),
     }),
+
+    /** Datos que ve el operario para llenar a mano el formato de inventario impreso */
+    CaptureSheet: a.customType({
+        id: a.id().required(),
+        plate: a.string().required(),
+        vehicleType: a.string(),
+        brand: a.string(),
+        line: a.string(),
+        color: a.string(),
+        modelYear: a.string(),
+        owner: a.string(),
+        reason: a.string(),
+        notes: a.string(),
+        service: a.string(),
+        bodyType: a.string(),
+        engineNumber: a.string(),
+        serialNumber: a.string(),
+        pledge: a.string(),
+        ownerDocument: a.string(),
+        ownerPhone: a.string(),
+        ownerAddress: a.string(),
+        ownerEmail: a.string(),
+        court: a.string(),
+        processNumber: a.string(),
+        reference: a.string(),
+        courtOrderNumber: a.string(),
+        plaintiff: a.string(),
+        plaintiffId: a.string(),
+        defendant: a.string(),
+        defendantId: a.string(),
+        courtOrderPath: a.string(),
+    }),
+
+    /**
+     * Ficha de captura para la app móvil: devuelve los datos de UNA placa del
+     * listado (el operario no puede listar WantedPlate).
+     */
+    captureSheet: a.query()
+        .arguments({ wantedPlateId: a.id().required() })
+        .returns(a.ref('CaptureSheet'))
+        .authorization((allow) => [allow.groups(['admin', 'operario'])])
+        .handler(a.handler.custom({
+            dataSource: a.ref('WantedPlate'),
+            entry: '../resolvers/captureSheet.js'
+        })),
 
     /**
      * Endpoint que consume la app móvil: verifica si una placa está en el listado.

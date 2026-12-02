@@ -22,6 +22,24 @@ export const PLATE_COLUMNS = [
   { key: 'reason', label: 'Motivo', aliases: ['motivo', 'razon', 'causa'] },
   { key: 'priority', label: 'Prioridad', aliases: ['prioridad'] },
   { key: 'notes', label: 'Observaciones', aliases: ['observaciones', 'observacion', 'notas', 'nota'] },
+  // Opcionales: datos para el formato de inventario y el oficio del juzgado
+  { key: 'service', label: 'Servicio', aliases: ['servicio'] },
+  { key: 'bodyType', label: 'Carrocería', aliases: ['carroceria'] },
+  { key: 'engineNumber', label: 'No. motor', aliases: ['no. motor', 'no motor', 'numero motor', 'numero de motor', 'motor'] },
+  { key: 'serialNumber', label: 'No. serie', aliases: ['no. serie', 'no serie', 'serie', 'numero de serie', 'chasis', 'vin'] },
+  { key: 'pledge', label: 'Prenda', aliases: ['prenda', 'acreedor', 'acreedor garantizado'] },
+  { key: 'ownerDocument', label: 'C.C. propietario', aliases: ['c.c. propietario', 'cc propietario', 'cedula propietario', 'documento propietario', 'cc deudor', 'cedula deudor'] },
+  { key: 'ownerPhone', label: 'Teléfono propietario', aliases: ['telefono propietario', 'celular propietario', 'telefono', 'celular'] },
+  { key: 'ownerAddress', label: 'Dirección propietario', aliases: ['direccion propietario', 'direccion'] },
+  { key: 'ownerEmail', label: 'E-mail propietario', aliases: ['e-mail propietario', 'email propietario', 'correo propietario', 'email', 'e-mail', 'correo'] },
+  { key: 'court', label: 'Juzgado', aliases: ['juzgado', 'juzgado no.', 'juzgado no'] },
+  { key: 'processNumber', label: 'Proceso', aliases: ['proceso', 'radicado', 'no. proceso'] },
+  { key: 'reference', label: 'Referencia proceso', aliases: ['referencia proceso', 'referencia del proceso', 'ref proceso', 'ref. proceso'] },
+  { key: 'courtOrderNumber', label: 'Oficio', aliases: ['oficio', 'no. oficio', 'numero oficio', 'numero de oficio'] },
+  { key: 'plaintiff', label: 'Demandante', aliases: ['demandante'] },
+  { key: 'plaintiffId', label: 'C.C./NIT demandante', aliases: ['c.c./nit demandante', 'nit demandante', 'cc demandante', 'nit'] },
+  { key: 'defendant', label: 'Demandado', aliases: ['demandado'] },
+  { key: 'defendantId', label: 'C.C./NIT demandado', aliases: ['c.c./nit demandado', 'cc demandado', 'nit demandado', 'cedula demandado'] },
 ] as const;
 
 type Action = 'create' | 'update' | 'same' | 'invalid' | 'duplicated';
