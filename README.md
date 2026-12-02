@@ -28,6 +28,12 @@ Repositorios relacionados:
   Al agregar placas avisa cuáles **ya habían sido vistas** antes y dónde.
 - **Detecciones**: vehículos del listado identificados por los operarios (📱) y las cámaras fijas (📹),
   con lugar, mapa y estado (`alerta`, `en_gestion`, `capturado`, `falso_positivo`). En tiempo real.
+- **Oficio del juzgado**: cada placa puede llevar los datos de la solicitud (juzgado, proceso,
+  oficio, demandante, demandado) y el **PDF del oficio**, en el formulario o en el Excel. Cuando llega
+  la alerta de captura, en *Detecciones* el admin **sube el oficio**, lo marca como **solicitado al
+  juzgado** o **habilita la captura**. El operario ve ese estado y el PDF en vivo en la app, junto con
+  la ficha para llenar el formato de inventario impreso. Las **fotos de cierre** (formato firmado
+  y vehículo) que sube el operario al marcar *Capturado* aparecen en la misma fila.
 - **Historial de placas**: todas las lecturas de cualquier placa agrupadas por sector, con mapa.
 - **Notificaciones**: en cualquier pantalla, al detectarse una placa del listado suena un aviso,
   aparece un mensaje, la campana muestra el contador y llega una notificación del navegador.
@@ -44,6 +50,10 @@ No hay registro público: los usuarios se crean en Cognito.
 | Modelo `PlateSighting` | Historial de todas las lecturas (índice `byPlateAndDate`, se borra a los 180 días) | `admin` leer/eliminar |
 | Mutation `reportSighting` | Verifica la placa y la guarda en el historial | `admin`, `operario`, `camara` |
 | Query `checkPlate` | Solo verifica, sin guardar | `admin`, `operario`, `camara` |
+| Query `captureSheet` | Ficha de captura: datos de una placa del listado para llenar el inventario | `admin`, `operario` |
+| Campos `courtOrderStatus*` de `PlateDetection` | Estado del oficio (`sin_oficio`, `solicitado`, `habilitado`) | escribe solo `admin`; `operario` lee |
+| Storage `oficios/*` | PDF del oficio del juzgado | `admin` total, `operario` leer |
+| Storage `capturas/*` | Fotos de cierre de la captura | `admin` total, `operario` leer/escribir |
 
 Todo el acceso es con usuarios de Cognito (sin API key). La retención del historial se cambia en
 `amplify/data/resolvers/saveSighting.js` (`RETENTION_DAYS`).

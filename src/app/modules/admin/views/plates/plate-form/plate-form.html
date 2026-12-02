@@ -75,6 +75,59 @@
                     <textarea matInput formControlName="notes" rows="2"></textarea>
                 </mat-form-field>
             </div>
+            <div class="col-12 mb-3">
+                <mat-accordion multi>
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>Datos para el inventario</mat-panel-title>
+                            <mat-panel-description>Opcional: motor, serie, propietario…</mat-panel-description>
+                        </mat-expansion-panel-header>
+                        <div class="row">
+                            @for(f of inventoryFields; track f.key){
+                            <div [class]="f.col">
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <mat-label>{{ f.label }}</mat-label>
+                                    <input matInput [formControlName]="f.key" />
+                                </mat-form-field>
+                            </div>
+                            }
+                        </div>
+                    </mat-expansion-panel>
+                    <mat-expansion-panel [expanded]="!!oldItem?.courtOrderPath || !!oldItem?.court">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>Oficio del juzgado</mat-panel-title>
+                            <mat-panel-description>
+                                {{ oldItem?.courtOrderPath ? 'PDF cargado' : 'Sin PDF' }}
+                            </mat-panel-description>
+                        </mat-expansion-panel-header>
+                        <div class="row">
+                            @for(f of courtFields; track f.key){
+                            <div [class]="f.col">
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <mat-label>{{ f.label }}</mat-label>
+                                    <input matInput [formControlName]="f.key" />
+                                </mat-form-field>
+                            </div>
+                            }
+                            <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+                                <input #pdf type="file" accept="application/pdf" hidden (change)="onCourtOrderFile($event)" />
+                                <button type="button" matButton="outlined" (click)="pdf.click()">
+                                    <mat-icon>upload_file</mat-icon>
+                                    {{ oldItem?.courtOrderPath ? 'Reemplazar PDF del oficio' : 'Subir PDF del oficio' }}
+                                </button>
+                                @if(oldItem?.courtOrderPath){
+                                <button type="button" matButton (click)="openCourtOrder()">
+                                    <mat-icon>picture_as_pdf</mat-icon> Ver oficio
+                                </button>
+                                }
+                                @if(courtOrderFile()){
+                                <small class="text-muted">Se subirá al guardar: {{ courtOrderFile()?.name }}</small>
+                                }
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+            </div>
             <div class="col-12">
                 <mat-slide-toggle formControlName="active">Activa (la app alertará esta placa)</mat-slide-toggle>
             </div>
